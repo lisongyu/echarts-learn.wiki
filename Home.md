@@ -119,3 +119,16 @@ $(window).resize(function () {
 
 ---
 ####编写自己的echarts图表
+要制作属于自己的图表首先一点就要应用到Ajax技术，因为每个图表中都有数据，而利用Ajax可以将数据与表现想分离，使工作进行模块化，便于协作开发。
+
+根据option可知有三项数据可变分别如下
+```javascript
+ legend: { data:['销量']},
+  xAxis : [{type : 'category',//种类
+  data : ["衬衫","羊毛衫","雪纺衫","裤子","高跟鞋","袜子"]],
+  series : [{
+         "name":"销量",
+          "type":"bar",
+          "data":[5, 20, 40, 10, 10, 20]
+          }]
+```
