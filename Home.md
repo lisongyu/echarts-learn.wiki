@@ -195,5 +195,41 @@ myChart.setOption(config);
 ```
 参考页面 [ajacecharts.html](https://github.com/lisongyu/echarts-learn)
 
+---
+####根据需求编写工作中的echarts图表
+
+大家已经能够用ajax生成图表，但考虑到大量图表的问题，这就迫使我们不得不对其进行规划。
+#####整体结构的规划
+1.将javascript从html中剔除，在body中添加data-chart属性。
+2.根据不同的data-chart值加载不同的javascript代码。
+```javascript
+require.config({
+    paths: {
+    echarts: 'echarts-2.1.8/build/dist',
+    jquery:'js/jquery-1.7.2.min'
+    }
+    //用paths来映射配置项echarts-2.1.8/build/dist 用echarts代替
+    });
+//获取body标签
+var bodyElem = document.getElementsByTagName("body")[0];
+//获取bodyElem属性data-chart的值
+var chartName = bodyElem.getAttribute('data-chart');
+//根据不同的值加载不同的javascript
+require(['js/'+chartName]);
+```
+3.根据data-chart值命名javascript页面。
+
+参考页面  [ajax.html](https://github.com/lisongyu/echarts-learn)
+
+#####根据不同需求设计不同方法在data-chart值的对应的javascript页面进行调用，根据时间和选择内容的多少主要分为以下4大需求。
+ 
+ 简要介绍以下几个专属名词
+  1.时间段（1997-2012）
+  2.时间点（1997）
+  3.单选（选择单一项，如复选框中只选择一个选项）
+  4.多选（选择多项，如复选框中选择多个选项）
+
+#####思路分析：
+   用插件的方式封装方法进行调用。
 
 	  	
