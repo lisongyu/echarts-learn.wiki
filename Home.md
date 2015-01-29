@@ -186,8 +186,8 @@ config.legend.data=series.name;
 config.xAxis[0].data=series.xlist;
 //设置数据
 //根据每一个图例生成各组数据(思想即一个图例的索引对应相应数据的索引)                   $(series.name).each(function(index,value){
-var everyData=series.data[index];
-config.series.push(template(value,everyData));});
+    var everyData=series.data[index];
+    config.series.push(template(value,everyData));});
 //生成图表
 myChart.setOption(config);
 ```
