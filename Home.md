@@ -49,7 +49,7 @@
    "data":[50, 120, 10, 70, 40, 62]
                         }
 ```
-参考页面morelegend.html
+参考页面 [morelegend.html](https://github.com/lisongyu/echarts-learn)
 ######添加平均值，最大值最小值
 
 ``` javascript
@@ -70,7 +70,7 @@
             ]
      }
 ```
-参考页面average.html
+参考页面 [average.html](https://github.com/lisongyu/echarts-learn)
 
 ######折线与柱状图混合
 
@@ -104,7 +104,7 @@ type : 'value'
     }
 	    ]
 ```
-参考页面linebar.html
+参考页面 [linebar.html](https://github.com/lisongyu/echarts-learn)
 
 ######响应式
 ``` javascript
@@ -119,16 +119,78 @@ $(window).resize(function () {
 
 ---
 ####编写自己的echarts图表
+
 要制作属于自己的图表首先一点就要应用到Ajax技术，因为每个图表中都有数据，而利用Ajax可以将数据与表现想分离，使工作进行模块化，便于协作开发。
 
 根据option可知有三项数据可变分别如下
 ```javascript
- legend: { data:['销量']},
+ legend: { data:['销量,产量']},
   xAxis : [{type : 'category',//种类
   data : ["衬衫","羊毛衫","雪纺衫","裤子","高跟鞋","袜子"]],
   series : [{
          "name":"销量",
           "type":"bar",
           "data":[5, 20, 40, 10, 10, 20]
-          }]
+          }，
+		  {
+         "name":"产量",
+          "type":"bar",
+          "data":[5, 80, 50, 20, 10, 20]
+          }
+]
 ```
+
+所涉及的知识点
+1. [Ajax技术](http://api.jquery.com/jQuery.ajax/)（可以去官网了解）
+2.   [Json数据格式](http://www.json.org.cn/)
+3.  eval()如何使用
+4.  each()如何使用
+
+#####eval()如何使用？
+1.了解eval()方法 参考 [eval()基础使用](http://www.w3school.com.cn/jsref/jsref_eval.asp)。
+2.[使用eval()来解析数据](http://www.cnblogs.com/myjavawork/archive/2011/03/10/1979279.html)。
+
+#####each()如何使用？ 请参考  [each()方法的使用](http://api.jquery.com/each/)
+
+了解上述知识点开始实现一个自己的图表
+
+1.一组json数据
+```json
+{
+"name":["销量","产量"],
+"data":[
+        [5, 20, 40, 10, 10, 20],
+        [50, 80, 20, 15, 20, 24]
+        ],
+"xlist":["衬衫","羊毛衫","雪纺衫","裤子","高跟鞋","袜子"]
+}
+```
+2.运用Ajax获取数据。
+```javascript
+var sql='json/data.json';
+      var request = $.ajax({
+          url: sql,
+          type: "get",
+		  dataType:"json",
+          cache: false
+          });
+     request.done(function(data) {
+          //获取数据后续操作
+     });
+```
+3.将数据与配置项相结合
+```javascript
+var series = eval(data);
+//配置的名字等于由ajax获取的名字，坐标为获取的坐标
+config.legend.data=series.name;                  config.xAxis[0].data=series.xlist;
+//设置数据
+//根据每一个图例生成各组数据(思想即一个图例的索引对应相应数据的索引)                   $(series.name).each(function(index,value){
+var everyData=series.data[index];                       config.series.push(template(value,everyData));});
+//生成图表
+myChart.setOption(config);
+```
+
+参考页面 [ajacecharts.html](https://github.com/lisongyu/echarts-learn)
+
+
+	  	
